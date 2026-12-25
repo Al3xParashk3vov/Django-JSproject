@@ -1,0 +1,10 @@
+{
+  "name": "stackbridge-verify-express",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

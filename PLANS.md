@@ -27,6 +27,11 @@ Keep each checklist item small enough for a separate commit. Run the checks in `
 - [x] Add comparisons for routing, class-based views and handlers, middleware, ORM queries, and error handling.
       Verify each trace against Django 6.1 and Express 5.3.0 before publishing.
 
+## Phase 3B — Runtime verification (complete)
+
+- [x] Verify all eight lessons with isolated Express 5.3.0 and Django 6.1.4 suites under `verify/`.
+- [x] Run frontend checks and both runtime suites on every push and pull request.
+
 ## Phase 4 — Static release
 
 - [ ] Check keyboard navigation, focus, contrast, and narrow layouts in the production preview.
