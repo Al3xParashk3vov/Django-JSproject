@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Stack, Step } from '../core/lesson'
-import { highlight } from './highlight'
+import type { highlight } from './highlight'
 import { Icon } from './Icon'
 import styles from './CodePane.module.css'
 
@@ -20,7 +20,7 @@ export function Listing({ file, active, code }: ListingProps) {
   const [lines, setLines] = useState<Awaited<ReturnType<typeof highlight>>>()
   useEffect(() => {
     let current = true
-    highlight(code, file).then(tokens => {
+    import('./highlight').then(({ highlight }) => highlight(code, file)).then(tokens => {
       if (current) setLines(tokens)
     }).catch(console.error)
     return () => { current = false }

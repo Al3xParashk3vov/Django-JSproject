@@ -99,7 +99,10 @@ export function Explorer({ lesson, selectLesson, shortcuts }: ExplorerProps) {
           if (player.awaitingAnswer) return
           player.next()
           break
-        case 'r': player.reset(); break
+        case 'r':
+          player.reset()
+          document.getElementById('reset-trace')?.focus()
+          break
         default: return
       }
       event.preventDefault()
@@ -121,7 +124,11 @@ export function Explorer({ lesson, selectLesson, shortcuts }: ExplorerProps) {
             <label className={styles.lesson}>
               <Icon name="book" size={16} />Lesson {lessonNumber(lessons.indexOf(lesson))}
               <Icon name="down" size={15} />
-              <select aria-label="Select lesson" value={lesson.id} onChange={event => selectLesson(event.target.value)}>
+              <select id="lesson" aria-label="Select lesson" value={lesson.id} onChange={event => {
+                selectLesson(event.target.value)
+                // Changing the lesson remounts the explorer, including this select.
+                requestAnimationFrame(() => document.getElementById('lesson')?.focus())
+              }}>
                 {lessons.map((entry, index) => (
                   <option key={entry.id} value={entry.id}>Lesson {lessonNumber(index)} · {entry.title}</option>
                 ))}

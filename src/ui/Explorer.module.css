@@ -57,7 +57,7 @@
 .tracks button { padding: 8px 15px; font-size: 13px; gap: 8px; border: 1px solid transparent }
 .tracks button[aria-pressed='true'] {
   background: #30264f;
-  border-color: #584191;
+  border-color: #9581ce;
   color: #d3c7ff;
 }
 .panes { gap: 18px; align-items: stretch }

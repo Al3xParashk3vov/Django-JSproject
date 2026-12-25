@@ -29,7 +29,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
 }
-.filters button[aria-pressed='true'] { background: #30264f; border-color: #584191; color: #d3c7ff }
+.filters button[aria-pressed='true'] { background: #30264f; border-color: #9581ce; color: #d3c7ff }
 .filters span { margin-left: auto; font-size: 13px; color: var(--muted) }
 .card, .empty {
   margin-top: 18px;

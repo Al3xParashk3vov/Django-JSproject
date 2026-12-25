@@ -31,7 +31,9 @@ export function Inspector({ player, step, stacks }: InspectorProps) {
     <section className={styles.inspector} aria-label="Live inspector">
       <div className={styles.summary}>
         <h2><Icon name="pulse" size={20} />Live inspector</h2>
-        <p aria-live="polite">{step.explanation}</p>
+        <p aria-live="polite" aria-atomic="true">
+          <span className={styles.step}>Step {player.stepIndex + 1}. </span>{step.explanation}
+        </p>
         <span><Icon name="database" size={16} />SQL queries <b>{step.sqlCount}</b></span>
       </div>
       <div className={styles.details}>

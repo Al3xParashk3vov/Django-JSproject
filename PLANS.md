@@ -32,8 +32,13 @@ Keep each checklist item small enough for a separate commit. Run the checks in `
 - [x] Verify all eight lessons with isolated Express 5.3.0 and Django 6.1.4 suites under `verify/`.
 - [x] Run frontend checks and both runtime suites on every push and pull request.
 
-## Phase 4 — Static release
+## Phase 4 — Static release preparation (complete)
 
-- [ ] Check keyboard navigation, focus, contrast, and narrow layouts in the production preview.
+- [x] Check keyboard navigation, focus, contrast, and narrow layouts in the production preview.
+- [x] Defer syntax highlighting and load the TypeScript grammar only when needed.
+- [x] Document the lessons, architecture, verification commands, limitations, and Render settings.
+
+## Pending — Live Render deployment
+
 - [ ] Configure Render Static Sites with build command `npm ci && npm run build` and publish directory `dist`.
-- [ ] Verify a fresh page load, reload, lesson navigation, and local assets on the deployed site.
+- [ ] Verify a fresh load, reload, lesson navigation, and local assets on the deployed site. Replace the README demo placeholder with its URL.

@@ -1,0 +1,6 @@
+# Known limitations
+
+- **Trace fidelity.** The browser replays curated steps for specific requests without running Python or Node.js. Call stacks show selected frames, and predictions reveal predefined outcomes. The [runtime suites](verify/README.md) check representative behavior in separate implementations. They cannot catch every difference between a displayed snippet and the running example.
+- **Database examples.** Express has no built-in ORM. Lessons 07 and 08 use illustrative catalog and project services. The Express tests check batching and ownership with in-memory data. The JavaScript SQL counts and cascade are assumptions about those services. The Django suite measures queries and checks cascades against SQLite.
+- **Download size.** The entry script includes React, all eight lessons, and the translator so switching views stays local. Shiki and the Python and JavaScript grammars load after rendering. A first visit still downloads those assets, and code may appear briefly without syntax coloring. TypeScript loads only for a TypeScript listing.
+- **Small screens.** The explorer stacks the panes and wraps long lines on narrow screens. Comparing distant lines can require vertical scrolling. Single-framework mode and the expanded code view help when space is tight.

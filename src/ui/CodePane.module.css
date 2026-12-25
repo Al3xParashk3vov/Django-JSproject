@@ -7,6 +7,7 @@
   overflow: hidden;
 }
 .toolbar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -67,8 +68,8 @@
   user-select: none;
   background: #10131d;
 }
-.line[aria-current] { border-color: #9673ff; background: #2a2349 }
-.line[aria-current] .number { background: #2a2349; color: #cdbdff }
+.line[aria-current] { border-color: #9673ff; background: #1c1832 }
+.line[aria-current] .number { background: inherit; color: #cdbdff }
 .line[aria-current] .number::before {
   content: '';
   position: absolute;
@@ -84,9 +85,13 @@
   .toolbar h2 { font-size: 14px }
   .file { font-size: 12px; padding-left: 8px; margin-left: 3px }
   .file svg { display: none }
-  .toolbar [role='status']:not(:empty) { position: absolute; right: 40px; background: var(--raised); padding: 6px }
+  .toolbar [role='status']:not(:empty) { position: absolute; right: 80px; background: var(--raised); padding: 6px }
   .source { font-size: 12px; padding: 10px 0 }
   .line { padding-right: 10px }
   .line[aria-current] .number::before { left: 3px }
   .number { width: 3.5em; padding-right: 1em }
+}
+@media (max-width: 380px) {
+  .toolbar .version { display: none }
+  .toolbar button { padding: 5px }
 }
