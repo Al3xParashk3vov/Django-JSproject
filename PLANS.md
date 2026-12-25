@@ -15,9 +15,15 @@ Keep each checklist item small enough for a separate commit. Run the checks in `
 - [x] Connect navigation, prediction prompts, call stacks, request and response state, and SQL counts to the stepper.
       Verify both correct and incorrect guesses unlock progress and reset clears answers.
 
+## Phase 2B — Lesson selection and concept translation
+
+- [x] Validate the lesson registry, report lesson IDs and issue paths, and reset the trace on lesson changes.
+- [x] Add static navigation and a searchable Concept Translator with category filters and paired Shiki examples.
+- [x] Test registry validation and concept filtering outside the core.
+
 ## Phase 3 — Lesson content
 
-- [ ] Add a test that validates every published lesson and reports the lesson ID and issue paths.
+- [ ] Register the eight published lessons for automatic validation.
 - [ ] Add comparisons for routing, class-based views and handlers, middleware, ORM queries, and error handling.
       Verify each trace against Django 6.1 and Express 5.3 before publishing.
 

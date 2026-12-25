@@ -10,22 +10,28 @@ interface PaneProps {
   files: Record<string, string>
 }
 
-function Listing({ active, code }: Pick<PaneProps, 'active'> & { code: string }) {
+interface ListingProps {
+  file: string
+  code: string
+  active?: PaneProps['active']
+}
+
+export function Listing({ file, active, code }: ListingProps) {
   const [lines, setLines] = useState<Awaited<ReturnType<typeof highlight>>>()
   useEffect(() => {
     let current = true
-    highlight(code, active.file).then(tokens => {
+    highlight(code, file).then(tokens => {
       if (current) setLines(tokens)
     }).catch(console.error)
     return () => { current = false }
-  }, [code, active.file])
+  }, [code, file])
 
   return (
-    <pre className={styles.source} tabIndex={0} aria-label={active.file}>
+    <pre className={styles.source} tabIndex={active ? 0 : undefined} aria-label={file}>
       <code>
         {code.split(/\r\n?|\n/).map((text, i) => {
           const number = i + 1
-          const selected = number >= active.start && number <= active.end
+          const selected = active && number >= active.start && number <= active.end
           return (
             <span className={styles.line} key={number} aria-current={selected ? 'step' : undefined}>
               <span className={styles.number} aria-hidden="true">{number}</span>
@@ -70,7 +76,7 @@ export function CodePane({ stack, active, files }: PaneProps) {
       <span className={styles.file}><Icon name="file" size={15} />{active.file}</span>
     </>
   )
-  const listing = <Listing key={active.file} active={active} code={code} />
+  const listing = <Listing key={active.file} file={active.file} active={active} code={code} />
   return (
     <section className={styles.pane} aria-label={name}>
       <div className={styles.toolbar}>
