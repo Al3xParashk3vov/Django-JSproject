@@ -1,0 +1,57 @@
+.header {
+  background: #10121a;
+  border-bottom: 1px solid #242736;
+}
+.bar, .heading, .tracks, .lesson, .panes, .shortcut, .modalTitle {
+  display: flex;
+  align-items: center;
+}
+.bar { width: var(--width); margin: auto; height: 68px; gap: 10px }
+.bar strong { font-size: 22px; font-weight: 650; letter-spacing: -.045em }
+.bar > span {
+  border-left: 1px solid #373a49;
+  padding-left: 20px;
+  margin-left: 10px;
+  color: var(--secondary);
+  font-weight: 500;
+}
+.bar > button { margin-left: auto; gap: 9px; font-size: 13px }
+.modalTitle, .shortcut { justify-content: space-between }
+.modalTitle { margin-bottom: 12px }
+.shortcut { border-top: 1px solid var(--line); padding: 12px 0; color: var(--secondary) }
+.heading { justify-content: space-between; gap: 18px; margin-bottom: 24px }
+.lesson {
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 650;
+  color: var(--accent);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.tracks {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #11131c;
+}
+.tracks button { padding: 8px 15px; font-size: 13px; gap: 8px; border: 1px solid transparent }
+.tracks button[aria-pressed='true'] {
+  background: #30264f;
+  border-color: #584191;
+  color: #d3c7ff;
+}
+.panes { gap: 18px; align-items: stretch }
+@media (max-width: 940px) {
+  .heading, .panes { flex-direction: column; align-items: stretch }
+  .heading { margin-bottom: 16px }
+  .tracks button { flex: 1 }
+}
+@media (max-width: 570px) {
+  .bar { height: 58px; gap: 6px }
+  .bar > img { width: 28px }
+  .bar strong { font-size: 18px }
+  .bar > span { font-size: 13px; padding-left: 12px; margin-left: 6px }
+  .bar > button span, .bar kbd, .tracks svg { display: none }
+  .tracks button { padding: 9px 2px; font-size: 12px; white-space: nowrap }
+}

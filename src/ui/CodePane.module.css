@@ -1,0 +1,92 @@
+.pane {
+  flex: 1;
+  min-width: 0;
+  background: #10131d;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--raised);
+  padding: 0 14px 0 20px;
+  height: 55px;
+  border-bottom: 1px solid var(--line);
+}
+.dj, .ex {
+  width: 26px;
+  letter-spacing: -2px;
+  font-size: 25px;
+  line-height: 1;
+}
+.dj { color: #55e0b0; font-weight: 850; padding-bottom: 4px }
+.ex { color: #f2f3f8; padding-bottom: 5px; font-weight: 300 }
+.version {
+  font: 12px var(--mono);
+  color: var(--secondary);
+  background: #262a3a;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.file {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0 auto 0 7px;
+  border-left: 1px solid #35394b;
+  padding-left: 16px;
+  font: 13px/1.5 var(--mono);
+  color: var(--secondary);
+}
+.toolbar button { color: var(--muted); padding: 7px }
+.toolbar [role='status'] { color: var(--secondary); font-size: 12px }
+.source {
+  overflow: auto;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.95;
+  padding: 17px 0;
+  tab-size: 4;
+}
+.source:focus-visible { outline-offset: -3px }
+.source code { display: block }
+.line > span:last-child { white-space: pre-wrap; overflow-wrap: anywhere }
+.line {
+  display: flex;
+  border-left: 3px solid transparent;
+  padding-right: 20px;
+}
+.number {
+  position: relative;
+  flex: none;
+  text-align: right;
+  width: 4.1em;
+  padding-right: 1.55em;
+  color: #79829d;
+  user-select: none;
+  background: #10131d;
+}
+.line[aria-current] { border-color: #9673ff; background: #2a2349 }
+.line[aria-current] .number { background: #2a2349; color: #cdbdff }
+.line[aria-current] .number::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: calc(.975em - 4px);
+  border: 4px solid transparent;
+  border-left: 6px solid #ae96ff;
+}
+.pane dialog { padding: 0; width: min(94vw, 1040px); background: #10131d }
+.pane dialog .source { font-size: 16px }
+@media (max-width: 540px) {
+  .toolbar { gap: 5px; height: 46px; padding: 0 8px 0 12px }
+  .toolbar h2 { font-size: 14px }
+  .file { font-size: 12px; padding-left: 8px; margin-left: 3px }
+  .file svg { display: none }
+  .toolbar [role='status']:not(:empty) { position: absolute; right: 40px; background: var(--raised); padding: 6px }
+  .source { font-size: 12px; padding: 10px 0 }
+  .line { padding-right: 10px }
+  .line[aria-current] .number::before { left: 3px }
+  .number { width: 3.5em; padding-right: 1em }
+}

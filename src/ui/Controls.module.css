@@ -1,0 +1,87 @@
+.controls, .prediction, .actions, .progress, .progress li {
+  display: flex;
+  align-items: center;
+}
+.controls, .prediction {
+  padding: 18px 22px;
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: 20px;
+}
+.reset { padding: 7px; color: var(--secondary) }
+.count {
+  padding-left: 24px;
+  border-left: 1px solid #373b4d;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.count span { color: var(--muted); font-weight: 400 }
+.progress { flex: 1; padding: 0 2vw; min-width: 0 }
+.progress li:not(:first-child) { flex: 1 }
+.progress li:not(:first-child)::before {
+  content: '';
+  flex: 1;
+  background: #35394c;
+  height: 2px;
+}
+.progress li.reached::before { background: #886bfc }
+.progress button {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #41475d;
+  background: #1d2130;
+  font-size: 13px;
+  font-weight: 600;
+}
+.progress .reached button { background: #342860; color: #cebdff; border-color: #7858e5 }
+.progress button:enabled:hover { background: #3a325b }
+.progress button[aria-current] {
+  border-color: #aa96ff;
+  color: white;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px #8b70ff24;
+}
+.actions { gap: 10px }
+.actions button, .prediction button {
+  padding: 9px 18px;
+  border: 1px solid #34394a;
+  color: var(--text);
+  background: #202431;
+  font-weight: 600;
+}
+.actions button:last-child {
+  background: var(--primary);
+  color: white;
+  border-color: #9076ff;
+  padding-inline: 23px;
+}
+.actions button:last-child:enabled:hover { background: #8969ff }
+.actions button:disabled { opacity: .48 }
+.prediction { border-color: #6951b3; background: #201c36 }
+.prediction:focus { outline: none }
+.prediction > div { margin-right: auto }
+.prediction span { display: flex; align-items: center; gap: 6px; color: var(--accent); margin-bottom: 4px }
+.prediction button { font-family: var(--mono); background: #302654; border-color: #5e5089 }
+.correct { color: var(--green) }
+.incorrect { color: #ffbc9b }
+@media (max-width: 940px) {
+  .controls { gap: 14px; padding: 14px }
+  .count { padding-left: 12px }
+  .progress { padding: 0 8px }
+  .prediction { flex-wrap: wrap; gap: 12px }
+  .prediction > div { width: 100% }
+  .prediction button { flex: 1; padding: 9px; white-space: nowrap }
+}
+@media (max-width: 720px) {
+  .controls { display: grid; grid-template-columns: auto 1fr; gap: 18px 12px }
+  .count { grid-area: 1 / 1; border: 0; padding: 0; font-size: 13px }
+  .progress { grid-area: 1 / 2 }
+  .reset { justify-self: start; padding-left: 0 }
+  .actions { justify-self: end; gap: 6px }
+  .actions button, .actions button:last-child { padding: 8px 11px; gap: 4px }
+  .prediction { padding: 14px }
+}

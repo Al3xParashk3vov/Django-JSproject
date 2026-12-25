@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "shiki": "^4.8.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

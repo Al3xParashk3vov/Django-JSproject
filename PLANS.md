@@ -8,11 +8,11 @@ Keep each checklist item small enough for a separate commit. Run the checks in `
 - [x] Implement step navigation, state replay, prediction gates, track changes, and structured validation errors.
 - [x] Configure npm, strict TypeScript, ESLint, Vitest, and Vite. Verify the placeholder production build.
 
-## Phase 2 — Interactive reader
+## Phase 2A — Interactive reader
 
-- [ ] Render one verified lesson in Django, Express, and side-by-side views. Keep the logical step on track changes.
-- [ ] Add Shiki for Python and JavaScript. Check that the first and last highlighted lines match the lesson.
-- [ ] Connect navigation, prediction prompts, call stacks, request and response state, and SQL counts to the stepper.
+- [x] Validate the fixture before rendering Django, Express, or side-by-side views. Preserve the step on track changes.
+- [x] Bundle Shiki for Python, JavaScript, and TypeScript. Check highlighted ranges against the fixture.
+- [x] Connect navigation, prediction prompts, call stacks, request and response state, and SQL counts to the stepper.
       Verify both correct and incorrect guesses unlock progress and reset clears answers.
 
 ## Phase 3 — Lesson content
