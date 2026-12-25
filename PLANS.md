@@ -21,11 +21,11 @@ Keep each checklist item small enough for a separate commit. Run the checks in `
 - [x] Add static navigation and a searchable Concept Translator with category filters and paired Shiki examples.
 - [x] Test registry validation and concept filtering outside the core.
 
-## Phase 3 — Lesson content
+## Phase 3A — Lesson content (complete)
 
-- [ ] Register the eight published lessons for automatic validation.
-- [ ] Add comparisons for routing, class-based views and handlers, middleware, ORM queries, and error handling.
-      Verify each trace against Django 6.1 and Express 5.3 before publishing.
+- [x] Register the eight published lessons for automatic validation.
+- [x] Add comparisons for routing, class-based views and handlers, middleware, ORM queries, and error handling.
+      Verify each trace against Django 6.1 and Express 5.3.0 before publishing.
 
 ## Phase 4 — Static release
 

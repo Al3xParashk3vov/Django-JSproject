@@ -1,8 +1,17 @@
 import { validLesson } from '../core/fixtures/valid'
 import type { Lesson } from '../core/lesson'
 import { validateLesson } from '../core/validateLesson'
+import { middleware } from './middleware'
+import { jsonBody } from './jsonBody'
+import { queryStrings } from './queryStrings'
+import { wildcards } from './wildcards'
+import { asyncErrors } from './asyncErrors'
+import { fetchModes } from './fetchModes'
+import { deletion } from './deletion'
 
-export const lessons: readonly [Lesson, ...Lesson[]] = [validLesson]
+export const lessons: readonly [Lesson, ...Lesson[]] = [
+  validLesson, middleware, jsonBody, queryStrings, wildcards, asyncErrors, fetchModes, deletion,
+]
 
 export function validateRegistry(entries: readonly Lesson[]) {
   const issues: string[] = []
