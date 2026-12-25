@@ -1,0 +1,28 @@
+# StackBridge milestones
+
+Keep each checklist item small enough for a separate commit. Run the checks in `AGENTS.md` before committing.
+
+## Phase 1 — Core and tooling
+
+- [x] Define the lesson schema, valid and broken fixtures, and 18 contract tests in `src/core/`.
+- [x] Implement step navigation, state replay, prediction gates, track changes, and structured validation errors.
+- [x] Configure npm, strict TypeScript, ESLint, Vitest, and Vite. Verify the placeholder production build.
+
+## Phase 2 — Interactive reader
+
+- [ ] Render one verified lesson in Django, Express, and side-by-side views. Keep the logical step on track changes.
+- [ ] Add Shiki for Python and JavaScript. Check that the first and last highlighted lines match the lesson.
+- [ ] Connect navigation, prediction prompts, call stacks, request and response state, and SQL counts to the stepper.
+      Verify both correct and incorrect guesses unlock progress and reset clears answers.
+
+## Phase 3 — Lesson content
+
+- [ ] Add a test that validates every published lesson and reports the lesson ID and issue paths.
+- [ ] Add comparisons for routing, class-based views and handlers, middleware, ORM queries, and error handling.
+      Verify each trace against Django 6.1 and Express 5.3 before publishing.
+
+## Phase 4 — Static release
+
+- [ ] Check keyboard navigation, focus, contrast, and narrow layouts in the production preview.
+- [ ] Configure Render Static Sites with build command `npm ci && npm run build` and publish directory `dist`.
+- [ ] Verify a fresh page load, reload, lesson navigation, and local assets on the deployed site.
